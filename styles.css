@@ -174,3 +174,15 @@ button, input { font: inherit; }
 .guide-offer-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .guide-offer-links a { padding: 10px 13px; border: 1px solid #34465e; border-radius: 9px; color: var(--mint); text-decoration: none; font-weight: 700; font-size: 13px; }
 @media (max-width: 680px) { .guide-page { padding-top: 40px; } .guide-lead { font-size: 16px; } }
+
+.affiliate-note {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border: 1px solid #4b6475;
+  border-radius: 10px;
+  background: #17283e;
+  color: #c7d5e4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.affiliate-note strong { color: #f4f7fb; }
