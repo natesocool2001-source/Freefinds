@@ -4,70 +4,123 @@
   <meta name='impact-site-verification' value='0b76571a-848b-4f41-b455-f00de0f4c0e8'>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="FreeFinds - free offers, rewards, coupons and savings.">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Discover rewards apps, cash-back offers, coupons and ways to save with FreeFinds. Browse offers and check each provider's terms.">
+  <meta property="og:title" content="FreeFinds — Discover rewards, coupons and savings">
+  <meta property="og:description" content="Explore rewards apps, cash-back offers, coupons and more in one simple place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://natesocool2001-source.github.io/Freefinds/">
+  <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <title>FreeFinds</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <title>FreeFinds — Rewards, Cash Back, Coupons & Savings</title>
   <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8516040-318b-4141-b371-177ad82ed9771.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 </head>
-
 <body>
-  <header class="header">
-    <div class="container">
-      <h1>FreeFinds</h1>
-      <p>Free offers, rewards, coupons and savings</p>
-
-      <button id="installBtn" class="install hidden">
-        Install FreeFinds
-      </button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="FreeFinds home"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+      <a class="header-link" href="#offers">Explore offers <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
-  <main class="container">
-
-    <section class="search-box">
-      <label for="search">Search offers</label>
-      <input
-        id="search"
-        type="search"
-        placeholder="Search rewards, coupons, freebies..."
-        autocomplete="off"
-      >
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> A simpler way to find savings</span>
+        <h1>Good finds.<br><span>More ways to save.</span></h1>
+        <p class="hero-copy">Explore rewards apps, cash-back opportunities, coupons and more — all gathered in one easy place.</p>
+        <a class="primary-cta" href="#offers">Browse all offers <span aria-hidden="true">→</span></a>
+        <div class="hero-points">
+          <span><span class="check">✓</span> Easy to browse</span>
+          <span><span class="check">✓</span> No-cost directory</span>
+          <span><span class="check">✓</span> Offers explained</span>
+        </div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
     </section>
 
-    <nav class="categories" aria-label="Categories">
-      <button class="cat active" data-cat="All">All</button>
-      <button class="cat" data-cat="Rewards">Rewards</button>
-      <button class="cat" data-cat="Coupons">Coupons</button>
-      <button class="cat" data-cat="Freebies">Freebies</button>
-      <button class="cat" data-cat="Cashback">Cashback</button>
-      <button class="cat" data-cat="Appliances">Appliances</button>
-    </nav>
+    <section class="container intro-strip" aria-label="About FreeFinds">
+      <div><span class="intro-number">01</span><strong>Discover</strong><small>Explore different ways to save.</small></div>
+      <div><span class="intro-number">02</span><strong>Compare</strong><small>Check the details before joining.</small></div>
+      <div><span class="intro-number">03</span><strong>Choose</strong><small>Visit the provider that fits you.</small></div>
+    </section>
 
-    <p class="affiliate-note"><strong>Affiliate disclosure:</strong> Some links on FreeFinds may earn us a commission if you sign up or make a qualifying purchase, at no extra cost to you. We label affiliate offers where applicable.</p>
+    <section class="container offers-section" id="offers">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">THE OFFER DIRECTORY</span>
+          <h2>Find your next good deal</h2>
+          <p>Browse by category or search for something specific.</p>
+        </div>
+        <span class="directory-pill">Updated directory</span>
+      </div>
 
-    <div class="results">
-      <strong id="count">0 offers</strong>
-    </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="visually-hidden" for="search">Search offers</label>
+        <input id="search" type="search" placeholder="Search rewards, coupons, cash back..." autocomplete="off">
+        <kbd>Search</kbd>
+      </div>
 
-    <section id="cards" class="cards"></section>
+      <nav class="categories" aria-label="Filter offers by category">
+        <button class="cat active" data-cat="All" aria-pressed="true">All offers</button>
+        <button class="cat" data-cat="Rewards" aria-pressed="false">Rewards</button>
+        <button class="cat" data-cat="Cashback" aria-pressed="false">Cash back</button>
+        <button class="cat" data-cat="Coupons" aria-pressed="false">Coupons</button>
+        <button class="cat" data-cat="Freebies" aria-pressed="false">Receipt offers</button>
+        <button class="cat" data-cat="Appliances" aria-pressed="false">Appliances</button>
+      </nav>
 
-    <div id="empty" class="empty hidden">
-      <h2>No offers found</h2>
-      <p>Try a different search or category.</p>
-    </div>
+      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><span>Choose an offer to view details</span></div>
+      <section id="cards" class="cards" aria-label="Available offers"></section>
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">⌕</div>
+        <h3>No matching offers</h3>
+        <p>Try another search or select a different category.</p>
+        <button id="resetFilters" class="reset-button" type="button">Show all offers</button>
+      </div>
+    </section>
 
+    <section class="how-section">
+      <div class="container how-inner">
+        <div class="how-copy">
+          <span class="section-kicker">MAKING IT SIMPLE</span>
+          <h2>How FreeFinds works</h2>
+          <p>FreeFinds is a directory to help you discover programs and offers. We make it easier to explore — the provider handles the actual signup, rewards and redemption.</p>
+        </div>
+        <div class="how-steps">
+          <article><span>1</span><div><h3>Browse</h3><p>Search the directory or choose a category.</p></div></article>
+          <article><span>2</span><div><h3>Read the details</h3><p>Check eligibility, costs, requirements and terms.</p></div></article>
+          <article><span>3</span><div><h3>Visit the provider</h3><p>Use the provider's official site to learn more or sign up.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container tips-section">
+      <span class="section-kicker">A QUICK REMINDER</span>
+      <h2>Make every offer count</h2>
+      <div class="tip-grid">
+        <article><span class="tip-icon">✓</span><h3>Read the fine print</h3><p>Some rewards require purchases, receipts, subscriptions or other qualifying activity.</p></article>
+        <article><span class="tip-icon">◎</span><h3>Check eligibility</h3><p>Availability, signup bonuses and participation rules can vary by location and account.</p></article>
+        <article><span class="tip-icon">$</span><h3>Know the costs</h3><p>Don't spend money just to earn a reward unless the purchase makes sense for you.</p></article>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>FreeFinds &copy; 2026</p>
-      <p>Some links are affiliate links. If you make a qualifying purchase or sign up through one, FreeFinds may earn a commission at no extra cost to you.</p>
-      <p>Offers, availability, eligibility and terms can change. Always review the provider's website before participating.</p>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="./"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+      <p class="footer-tagline">Find more ways to save.</p>
+      <div class="footer-disclosure">
+        <strong>Affiliate disclosure</strong>
+        <p>Some links on FreeFinds may be affiliate links. If you sign up or make a qualifying purchase through those links, we may earn a commission at no extra cost to you. We identify affiliate offers where applicable; not every listing is an affiliate offer.</p>
+        <p>FreeFinds is an independent directory and is not responsible for third-party offers. Offers, availability, eligibility, rewards and terms can change. Always review the provider's official website before participating.</p>
+      </div>
+      <p class="copyright">© 2026 FreeFinds. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
