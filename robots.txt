@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://natesocool2001-source.github.io/Freefinds/sitemap.xml
