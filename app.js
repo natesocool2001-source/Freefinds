@@ -89,6 +89,41 @@ const offers = [
     desc: "Shop Maytag appliances and current offers.",
     meta: "Affiliate link • Qualifying purchases may earn FreeFinds a commission",
     url: "https://click.linksynergy.com/link?id=6E2sSLEB1%2fA&offerid=1810948.537086757102962642234383&type=2&murl=https%3a%2f%2fwww.maytag.com%2fkitchen%2frefrigeration%2frefrigerators%2ftop-freezer%2fp.33-inch-wide-top-freezer-refrigerator-with-garage-mode-21-cu.-ft.mrtx5121tz.html"
+  },
+  {
+    title: "Checkout 51",
+    cat: "Cashback",
+    desc: "Browse weekly grocery cash-back offers, buy eligible products, and upload your receipt.",
+    meta: "Qualifying purchases required • $20 cash-out threshold",
+    url: "https://www.checkout51.com/"
+  },
+  {
+    title: "Receipt Hog",
+    cat: "Rewards",
+    desc: "Turn eligible shopping receipts into coins that can be redeemed for rewards.",
+    meta: "Receipt required • Reward options and thresholds vary",
+    url: "https://www.receipthog.com/"
+  },
+  {
+    title: "CoinOut",
+    cat: "Rewards",
+    desc: "Earn reward coins from eligible receipts and other activities in the app.",
+    meta: "Free app • Eligibility and redemption rules apply",
+    url: "https://www.coinout.com/"
+  },
+  {
+    title: "TopCashback",
+    cat: "Cashback",
+    desc: "Start your online shopping through TopCashback to earn cash back at participating retailers.",
+    meta: "Qualifying purchases required • Cash back is confirmed after retailer approval",
+    url: "https://www.topcashback.com/"
+  },
+  {
+    title: "Capital One Shopping",
+    cat: "Coupons",
+    desc: "Find coupon codes, compare prices, and earn Shopping Rewards on eligible purchases.",
+    meta: "Free to use • Rewards apply only to eligible purchases",
+    url: "https://capitaloneshopping.com/"
   }
 ];
 
