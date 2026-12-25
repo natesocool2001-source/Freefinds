@@ -143,3 +143,19 @@ body {
   color: #9ca3af;
   border-top: 1px solid #374151;
 }
+
+
+.affiliate-note {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border: 1px solid #4b5563;
+  border-radius: 10px;
+  background: #1f2937;
+  color: #d1d5db;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.affiliate-note strong {
+  color: #f9fafb;
+}
