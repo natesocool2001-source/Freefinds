@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Estimate the total price of this top-freezer refrigerator in US dollars, including delivery, setup and removal of your old appliance.">
+  <meta property="og:title" content="Maytag MRTX5121TZ cost calculator | FreeFinds">
+  <meta property="og:description" content="Estimate the total price of this top-freezer refrigerator in US dollars, including delivery, setup and removal of your old appliance.">
+  <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/refrigerator-cost.html">
+  <link rel="stylesheet" href="styles.css?v=19">
+  <title>Maytag MRTX5121TZ cost calculator | FreeFinds</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+.guide-page{max-width:970px;padding-top:32px}.guide-back{display:block;margin-bottom:16px}
+.guide-page h2{margin-top:32px;line-height:1.2}.guide-page p{max-width:720px;color:#c0ccda}
+.shop{display:inline-block;padding:12px 17px;background:var(--mint);color:#101827;font-weight:750;border-radius:11px;text-decoration:none}
+.price{background:var(--panel);padding:20px;border-radius:18px;border:1px solid var(--line);margin:22px 0}
+.price label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0}
+.price input{font:inherit;color:white;width:42%;padding:9px;background:var(--page);border:1px solid #617892;border-radius:8px}
+output{color:var(--mint);font-size:22px;font-weight:700;display:block;margin-top:16px}
+.guide-page .affiliate-note{font-size:14px;color:#c7d8e9}.guide-page .card h3{margin-top:0}.guide-page .card .shop{margin-top:auto}
+</style></head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="./" aria-label="FreeFinds home"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+    <a class="header-link" href="./#offers">Browse offers <span aria-hidden="true">→</span></a>
+  </div></header>
+  <main class="container guide-page">
+    <a class="guide-back" href="./#guides">← All savings guides</a>
+    <span class="section-kicker">FREEFINDS SHOPPING GUIDE</span><h1>Maytag MRTX5121TZ cost calculator</h1><p class="guide-lead">Estimate the total price of this top-freezer refrigerator in US dollars, including delivery, setup and removal of your old appliance.</p><p class="affiliate-note">FreeFinds may earn a commission on qualifying purchases through these links at no extra cost to you.</p><a class="shop" href="https://click.linksynergy.com/link?id=6E2sSLEB1%2fA&amp;offerid=1810948.537086757102962642234383&amp;type=2&amp;murl=https%3a%2f%2fwww.maytag.com%2fkitchen%2frefrigeration%2frefrigerators%2ftop-freezer%2fp.33-inch-wide-top-freezer-refrigerator-with-garage-mode-21-cu.-ft.mrtx5121tz.html" target="_blank" rel="sponsored noopener noreferrer">Check price at Maytag →</a>
+<form class="price" id="cost"><strong>Enter your checkout quote · USD</strong><label>Refrigerator price<input aria-label="Refrigerator price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Required" required></label><label>Delivery<input aria-label="Delivery" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label><label>Installation and parts<input aria-label="Installation and parts" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label><label>Haul-away<input aria-label="Haul-away" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label><label>Sales tax<input aria-label="Sales tax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label><label>Instant discount<input aria-label="Instant discount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label><output aria-live="polite">Enter a price to start</output></form>
+<h2>Compare the same services</h2><p>A $950 refrigerator with $80 delivery and $35 removal costs $1,065 before tax. A $1,030 quote that includes both saves $35. Enter the price before instant discounts, or leave the discount blank if it’s already included. Count a future rebate only after checking its terms.</p>
+<h2>Check the route to your kitchen</h2><p>Measure the narrowest doorway, the space between cabinets and the clearance for the door swing. Compare them with the manufacturer’s installation instructions. Check whether the delivery crew will handle stairs, disconnect the old unit and remove its doors if needed.</p>
+<script>
+const form=document.querySelector('#cost');
+form.onsubmit=e=>e.preventDefault();
+form.oninput=()=>{
+ const inputs=Array.from(form.querySelectorAll('input'));
+ const cents=inputs.reduce((sum,input,i)=>sum+(i===5?-1:1)*Math.round(Number(input.value)*100),0);
+ form.querySelector('output').textContent=!form.checkValidity()||cents<0?'Check the price, fees and discount':'Estimated total '+(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+};
+</script></main>
+  <footer class="footer"><div class="container footer-inner">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+    <p class="footer-tagline">Find more ways to save.</p>
+    <div class="footer-disclosure"><strong>Affiliate disclosure</strong><p>Some links on FreeFinds may be affiliate links. If you sign up or make a qualifying purchase through those links, we may earn a commission at no extra cost to you. Not every listing is an affiliate offer. <a href="disclosure.html">Read our full disclosure</a>.</p></div>
+    <p class="copyright"><a href="deal-calculator.html">Deal calculator</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="partners.html">Partnerships</a> · <a href="disclosure.html">Affiliate disclosure</a> · © 2026 FreeFinds. Always review provider terms.</p>
+  </div></footer>
+</body></html>
