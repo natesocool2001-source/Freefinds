@@ -1,8 +1,9 @@
-const CACHE = "freefinds-v10";
+const CACHE = "freefinds-v11";
 
 const ASSETS = [
   "./",
   "./index.html",
+  "./earn-rewards-without-spending.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest"
