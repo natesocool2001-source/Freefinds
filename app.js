@@ -30,8 +30,10 @@ const labels = {Freebies: "Receipt offers", Cashback: "Cash back"};
 const key = "freefinds.saved.v1";
 const note = document.querySelector("#saveNote");
 let saved = new Set();
+let previousNames = [];
 try {
   const names = JSON.parse(localStorage.getItem(key) || "[]");
+  if (Array.isArray(names)) previousNames = names;
   if (Array.isArray(names)) saved = new Set(offers.filter(o => names.includes(o.title)).map(o => o.title));
 } catch {
   note.textContent = "Saved offers may only last while this page is open.";
@@ -40,7 +42,7 @@ const category = new URLSearchParams(location.search).get("category");
 let active = filters.some(b => b.dataset.cat === category) ? category : "All";
 
 function updateSavedCount() {
-  document.querySelector("#savedCount").textContent = saved.size;
+  document.querySelector("#savedCount").textContent = offers.filter(o => saved.has(o.title)).length;
 }
 function normalize(text) {
   return text.toLowerCase().replace(/cash[ -]?back/g, "cashback");
@@ -79,6 +81,9 @@ function checksFor(offer) {
   ];
 }
 
+function escapeHTML(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
 function render() {
   updateSavedCount();
   filters.forEach(b => {
@@ -100,22 +105,22 @@ function render() {
     return `
       <article class="card">
         <div class="card-top"><span class="badge">${labels[offer.cat] || offer.cat}</span>
-          <button class="save" data-id="${offers.indexOf(offer)}" aria-label="Save ${offer.title}" aria-pressed="${saved.has(offer.title)}">${saved.has(offer.title) ? "★ Saved" : "☆ Save"}</button>
+          <button class="save" data-id="${offers.indexOf(offer)}" aria-label="Save ${escapeHTML(offer.title)}" aria-pressed="${saved.has(offer.title)}">${saved.has(offer.title) ? "★ Saved" : "☆ Save"}</button>
         </div>
         ${offer.affiliate ? '<span class="badge">Affiliate link</span>' : ''}
-        <h3>${offer.title}</h3>
-        <p>${offer.desc}</p>
+        <h3>${escapeHTML(offer.title)}</h3>
+        <p>${escapeHTML(offer.desc)}</p>
         <div class="meta">${offer.meta}</div>
         <details class="offer-checks">
           <summary>What should I check?</summary>
           <ul>${checksFor(offer).map(item => `<li>${item}</li>`).join("")}</ul>
         </details>
-        <a class="go" href="${offer.url}" target="_blank" rel="${rel}">${offer.affiliate ? "View refrigerator at Maytag" : "Visit " + offer.title} <span aria-hidden="true">→</span></a>
+        <a class="go" href="${escapeHTML(offer.url)}" target="_blank" rel="${rel}">${offer.end ? "Shop Famous Footwear" : offer.affiliate ? "View refrigerator at Maytag" : "Visit " + offer.title} <span aria-hidden="true">→</span></a>
       </article>
     `;
   }).join("");
 
-  const noSaved = active === "Saved" && !saved.size;
+  const noSaved = active === "Saved" && !offers.some(o => saved.has(o.title));
   empty.querySelector("h3").textContent = noSaved ? "No saved offers yet" : "No matching offers";
   empty.querySelector("p").textContent = noSaved ? "Tap ☆ Save on an offer to keep it in this browser." : "Try another search or category.";
   empty.classList.toggle("hidden", list.length !== 0);
@@ -166,3 +171,44 @@ resetButton.addEventListener("click", () => {
   searchBox.focus();
 });
 render();
+
+const baseCount = offers.length;
+function removeExpired() {
+  const now = Date.now();
+  let changed = false;
+  for (let i = offers.length - 1; i >= baseCount; i--) {
+    if (offers[i].end <= now) {
+      saved.delete(offers[i].title);
+      offers.splice(i, 1);
+      changed = true;
+    }
+  }
+  if (changed) render();
+}
+async function refreshCoupons() {
+  try {
+    // GitHub Actions commits do not automatically trigger a Pages rebuild.
+    const response = await fetch("https://raw.githubusercontent.com/natesocool2001-source/Freefinds/main/rakuten.json", {cache:"no-store"});
+    if (!response.ok) return;
+    const rows = await response.json();
+    const deals = [];
+    for (const row of rows) {
+      const end = Date.parse(row.end);
+      if (!(end > Date.now()) || !["US","Canada"].includes(row.market) ||
+          !/^https:\/\/click\.(linksynergy\.(com|net)|rakutenadvertising\.com)\//i.test(row.url)) continue;
+      const title = "Famous Footwear " + row.market + " • " + row.desc.replaceAll("’S ", "’s ");
+      if (previousNames.includes(title)) saved.add(title);
+      deals.push({title, cat:"Coupons", desc:"FreeFinds may earn a commission on eligible orders.",
+        meta:"Ends " + new Date(end).toLocaleString(), end, url:row.url, affiliate:true});
+    }
+    previousNames = [];
+    offers.splice(baseCount, offers.length - baseCount, ...deals);
+    render();
+  } catch {
+    removeExpired();
+  }
+}
+refreshCoupons();
+setInterval(refreshCoupons, 30 * 60 * 1000);
+setInterval(removeExpired, 30000);
+document.addEventListener("visibilitychange", removeExpired);
