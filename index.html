@@ -139,5 +139,14 @@
   </footer>
 
   <script src="app.js?v=8"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.warn("FreeFinds offline support could not be enabled:", error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
