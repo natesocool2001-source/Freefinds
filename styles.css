@@ -186,3 +186,8 @@ button, input { font: inherit; }
   line-height: 1.6;
 }
 .affiliate-note strong { color: #f4f7fb; }
+
+.sort-control { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
+.sort-control select { padding: 8px 10px; border: 1px solid #34465e; border-radius: 9px; background: #172338; color: var(--text); font: inherit; font-size: 12px; }
+.sort-control select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 420px) { .results { align-items: flex-start; flex-direction: column; } }
