@@ -1,0 +1,40 @@
+name: Check Awin access
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify publisher API access
+        env:
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+        shell: python
+        run: |
+          import json, os, urllib.request as http
+          from urllib.error import HTTPError
+
+          class NoRedirect(http.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          token = os.environ.get("AWIN_API_TOKEN", "").strip()
+          if not token:
+              raise SystemExit("Add AWIN_API_TOKEN under Actions repository secrets.")
+          try:
+              req = http.Request(
+                  "https://api.awin.com/publishers/3200123/programmes?relationship=joined",
+                  headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+              with http.build_opener(NoRedirect).open(req, timeout=25) as response:
+                  programs = json.load(response)
+              if not isinstance(programs, list) or not all(
+                  isinstance(p, dict) and "id" in p for p in programs
+              ):
+                  raise SystemExit("Unexpected programme response.")
+          except HTTPError as error:
+              raise SystemExit(f"Awin request failed (HTTP {error.code}).") from None
+          except Exception:
+              raise SystemExit("Could not read the Awin response.") from None
+          print("Awin access verified. Joined programmes returned:", len(programs))
