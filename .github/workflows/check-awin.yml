@@ -41,3 +41,26 @@ jobs:
           except Exception:
               raise SystemExit("Could not read the Awin response.") from None
           print("Awin access verified. Joined programmes returned:", len(programs))
+
+          # Look up US and Canadian public programme profiles only.
+          # Never log tracking links, relationship data or account metrics.
+          import re
+          try:
+              catalog = http.Request(
+                  "https://api.awin.com/publishers/3200123/programmes",
+                  headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+              with http.build_opener(NoRedirect).open(catalog, timeout=60) as response:
+                  directory = json.load(response)
+              matches = []
+              for p in directory:
+                  region = (p.get("primaryRegion") or {}).get("countryCode")
+                  name = str(p.get("name", ""))
+                  if region not in ("US", "CA") or not str(p["id"]).isdigit():
+                      continue
+                  if re.search(r"shoe|footwear|boots|sneaker|appliance|refriger|kitchen|crocs|skechers|new balance|merrell|reebok|asics|clarks|puma|sorel| adidas|aldo |under armour|dr. martens|whirlpool|best buy|walmart|ebay|wayfair|lenovo|back market", name, re.I):
+                      matches.append((region, int(p["id"]), re.sub(r"[^ a-zA-Z0-9&.-]", "", name)[:55]))
+              for market, mid, brand in sorted(matches)[:100]:
+                  print("Directory", market, mid, brand)
+              print("Directory matches", len(matches))
+          except Exception:
+              raise SystemExit("Directory query unavailable") from None
