@@ -94,7 +94,7 @@ function render() {
   const terms = normalize(searchBox.value.trim()).split(/\s+/);
   const list = offers.filter(offer =>
     (active === "All" || offer.cat === active || (active === "Saved" && saved.has(offer.title))) &&
-    terms.every(term => normalize([offer.title, offer.desc, labels[offer.cat] || offer.cat, offer.meta].join(" ")).includes(term))
+    terms.every(term => offer.market && term === "us" ? offer.market === "US" : normalize([offer.title, offer.desc, labels[offer.cat] || offer.cat, offer.meta].join(" ")).includes(term))
   );
 
   if (sortSelect && sortSelect.value === "az") list.sort((a, b) => a.title.localeCompare(b.title));
@@ -198,7 +198,7 @@ async function refreshCoupons() {
           !/^https:\/\/click\.(linksynergy\.(com|net)|rakutenadvertising\.com)\//i.test(row.url)) continue;
       const title = "Famous Footwear " + row.market + " • " + row.desc.replaceAll("’S ", "’s ");
       if (previousNames.includes(title)) saved.add(title);
-      deals.push({title, cat:"Coupons", desc:"FreeFinds may earn a commission on eligible orders.",
+      deals.push({title, market:row.market, cat:"Coupons", desc:"FreeFinds may earn a commission on eligible orders.",
         meta:"Ends " + new Date(end).toLocaleString(), end, url:row.url, affiliate:true});
     }
     previousNames = [];

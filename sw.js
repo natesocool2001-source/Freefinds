@@ -1,4 +1,4 @@
-const CACHE = "freefinds-v17";
+const CACHE = "freefinds-v18";
 
 const ASSETS = [
   "./",
