@@ -84,6 +84,44 @@ function checksFor(offer) {
 function escapeHTML(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
+const spotlight = document.querySelector("#spotlight");
+const markets = ["US","Canada"];
+let market = markets.includes(active) ? active : navigator.language === "en-CA" || navigator.language === "fr-CA" ? "Canada" : "US";
+function discount(offer) {
+  const match = offer.title.match(/(\d{1,2})%\s*off/i);
+  return match ? Number(match[1]) : 0;
+}
+function featured(region) {
+  return offers.filter(o => o.market === region && o.end > Date.now())
+    .sort((a,b) => discount(b) - discount(a) || a.end - b.end);
+}
+function paintSpotlight() {
+  let selection = featured(market);
+  if (!selection.length && !markets.includes(active)) {
+    market = offers.find(o => o.market)?.market || market;
+    selection = featured(market);
+  }
+  spotlight.hidden = !selection.length;
+  if (spotlight.hidden) return;
+  const pick = selection[0];
+  spotlight.innerHTML = `
+    <div class="markets"><strong>Famous Footwear</strong>
+      ${markets.filter(m => featured(m).length).map(m => `<button data-region="${m}" aria-pressed="${m===market}">${m}</button>`).join("")}
+    </div>
+    <h2>${escapeHTML(pick.title.split(" • ").slice(1).join(" • "))}</h2>
+    <p>${market === "US" ? "United States · USD" : "Canada · CAD"} · ${pick.meta}</p>
+    <p>FreeFinds may earn a commission on eligible orders.</p>
+    <a class="go" target="_blank" rel="sponsored noopener noreferrer" href="${escapeHTML(pick.url)}">Shop Famous Footwear ${market} →</a>
+    <a class="more" href="?category=${market}#offers">See all ${selection.length} ${market} shoe offers →</a>`;
+}
+spotlight.addEventListener("click", event => {
+  const region = event.target.dataset.region;
+  if (!markets.includes(region)) return;
+  market = region;
+  if (markets.includes(active)) choose(region);
+  else { paintSpotlight(); render(); }
+  spotlight.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
 function render() {
   updateSavedCount();
   filters.forEach(b => {
@@ -93,10 +131,16 @@ function render() {
   });
   const terms = normalize(searchBox.value.trim()).split(/\s+/);
   const list = offers.filter(offer =>
-    (active === "All" || offer.cat === active || (active === "Saved" && saved.has(offer.title))) &&
+    (active === "All" || active === offer.market || offer.cat === active || (active === "Saved" && saved.has(offer.title))) &&
     terms.every(term => offer.market && term === "us" ? offer.market === "US" : normalize([offer.title, offer.desc, labels[offer.cat] || offer.cat, offer.meta].join(" ")).includes(term))
   );
 
+  if (sortSelect.value === "recommended") {
+    const picks = [featured(market)[0], featured(market === "US" ? "Canada" : "US")[0], offers.find(o => o.cat === "Appliances")].filter(Boolean);
+    const rank = o => picks.includes(o) ? picks.indexOf(o) : 3;
+    list.sort((a,b) => rank(a) - rank(b));
+  }
+  if (sortSelect.value === "ending") list.sort((a,b) => (a.end || Infinity) - (b.end || Infinity));
   if (sortSelect && sortSelect.value === "az") list.sort((a, b) => a.title.localeCompare(b.title));
   if (sortSelect && sortSelect.value === "za") list.sort((a, b) => b.title.localeCompare(a.title));
 
@@ -115,7 +159,7 @@ function render() {
           <summary>What should I check?</summary>
           <ul>${checksFor(offer).map(item => `<li>${item}</li>`).join("")}</ul>
         </details>
-        <a class="go" href="${escapeHTML(offer.url)}" target="_blank" rel="${rel}">${offer.end ? "Shop Famous Footwear" : offer.affiliate ? "View refrigerator at Maytag" : "Visit " + offer.title} <span aria-hidden="true">→</span></a>
+        <a class="go" href="${escapeHTML(offer.url)}" target="_blank" rel="${rel}">${offer.end ? "Shop Famous Footwear " + offer.market : offer.affiliate ? "View refrigerator at Maytag" : "Visit " + offer.title} <span aria-hidden="true">→</span></a>
       </article>
     `;
   }).join("");
@@ -155,6 +199,7 @@ cards.addEventListener("click", event => {
 
 function choose(category) {
   active = category;
+  if (markets.includes(active)) { market = active; paintSpotlight(); }
   const url = new URL(location.href);
   if (active === "All") url.searchParams.delete("category");
   else url.searchParams.set("category", active);
@@ -173,6 +218,7 @@ resetButton.addEventListener("click", () => {
 render();
 
 const baseCount = offers.length;
+let firstRefresh = true;
 function removeExpired() {
   const now = Date.now();
   let changed = false;
@@ -183,12 +229,13 @@ function removeExpired() {
       changed = true;
     }
   }
-  if (changed) render();
+  if (changed) { paintSpotlight(); render(); }
 }
 async function refreshCoupons() {
   try {
     // GitHub Actions commits do not automatically trigger a Pages rebuild.
-    const response = await fetch("https://raw.githubusercontent.com/natesocool2001-source/Freefinds/main/rakuten.json", {cache:"no-store"});
+    let response = await fetch("https://raw.githubusercontent.com/natesocool2001-source/Freefinds/main/rakuten.json", {cache:"no-store",signal:AbortSignal.timeout(8000)}).catch(() => null);
+    if (!response?.ok) response = await fetch("./rakuten.json", {cache:"no-store"});
     if (!response.ok) return;
     const rows = await response.json();
     const deals = [];
@@ -199,11 +246,14 @@ async function refreshCoupons() {
       const title = "Famous Footwear " + row.market + " • " + row.desc.replaceAll("’S ", "’s ");
       if (previousNames.includes(title)) saved.add(title);
       deals.push({title, market:row.market, cat:"Coupons", desc:"FreeFinds may earn a commission on eligible orders.",
-        meta:"Ends " + new Date(end).toLocaleString(), end, url:row.url, affiliate:true});
+        meta:"Ends " + new Date(end).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}), end, url:row.url, affiliate:true});
     }
     previousNames = [];
     offers.splice(baseCount, offers.length - baseCount, ...deals);
+    paintSpotlight();
     render();
+    if (firstRefresh && location.hash === "#offers" && window.scrollY > 0) document.querySelector("#offers").scrollIntoView({behavior:"instant"});
+    firstRefresh = false;
   } catch {
     removeExpired();
   }

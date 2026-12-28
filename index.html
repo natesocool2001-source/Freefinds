@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Discover rewards apps, cash-back offers, coupons and ways to save with FreeFinds. Browse offers and check each provider's terms.">
+  <meta name="description" content="Browse Famous Footwear deals in the US and Canada, compare coupons, and find cash back and receipt rewards on FreeFinds.">
   <meta property="og:title" content="FreeFinds — Discover rewards, coupons and savings">
   <meta property="og:description" content="Explore rewards apps, cash-back offers, coupons and more in one simple place.">
   <meta property="og:type" content="website">
@@ -34,7 +34,7 @@
   <meta property="og:url" content="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=19">
   <title>FreeFinds — Rewards, Cash Back, Coupons & Savings</title>
   <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8516040-318b-4141-b371-177ad82ed9771.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -49,10 +49,10 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-content">
+      <div class="container hero-content"><div>
         <span class="eyebrow"><span class="eyebrow-dot"></span> A simpler way to find savings</span>
-        <h1>Compare offers.<br><span>Keep more of your cash.</span></h1>
-        <p class="hero-copy">Find receipt rewards, coupons and cash back. Save your favorites or compare two deals before you shop.</p>
+        <h1>Find a deal.<br><span>Check the savings.</span></h1>
+        <p class="hero-copy">Browse shoe deals by country, compare prices and find cash back on everyday purchases.</p>
         <a class="primary-cta" href="#offers">Browse offers <span aria-hidden="true">→</span></a>
         <a class="calc-link" href="deal-calculator.html">Compare two deals →</a>
         <div class="hero-points">
@@ -60,6 +60,8 @@
           <span><span class="check">✓</span> No-cost directory</span>
           <span><span class="check">✓</span> Offers explained</span>
         </div>
+        </div>
+        <aside id="spotlight" aria-label="Featured shoe deal" hidden></aside>
       </div>
       <div class="hero-glow" aria-hidden="true"></div>
     </section>
@@ -81,12 +83,14 @@
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <label class="visually-hidden" for="search">Search offers</label>
-        <input id="search" type="search" placeholder="Search by name or activity" autocomplete="off">
+        <input id="search" type="search" placeholder="Search Nike, boots, cash back…" autocomplete="off">
         <kbd>Search</kbd>
       </div>
 
       <nav class="categories" aria-label="Filter offers by category">
         <button class="cat active" data-cat="All" aria-pressed="true">All offers</button>
+        <button class="cat" data-cat="US" aria-pressed="false">US shoes</button>
+        <button class="cat" data-cat="Canada" aria-pressed="false">Canada shoes</button>
         <button class="cat" data-cat="Saved" aria-pressed="false">★ Saved (<span id="savedCount">0</span>)</button>
         <button class="cat" data-cat="Rewards" aria-pressed="false">Rewards</button>
         <button class="cat" data-cat="Cashback" aria-pressed="false">Cash back</button>
@@ -97,7 +101,7 @@
 
       <p id="saveNote" role="status"></p>
       <noscript>Turn on JavaScript to filter and save offers, or <a href="#guides">read the guides</a>.</noscript>
-      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Directory order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Featured first</option><option value="ending">Ending soon</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
       <section id="cards" class="cards" aria-label="Available offers"></section>
       <div id="empty" class="empty hidden">
         <div class="empty-icon">⌕</div>
@@ -161,7 +165,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
