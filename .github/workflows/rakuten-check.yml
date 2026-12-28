@@ -1,0 +1,49 @@
+name: Check Rakuten access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rakuten-check.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify FreeFinds and Famous Footwear feeds
+        env:
+          CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
+        shell: python
+        run: |
+          import os, base64, json, xml.etree.ElementTree as ET
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          def call(path, token, body=None):
+              req = Request("https://api.linksynergy.com/" + path, data=body,
+                            headers={"Authorization": "Bearer " + token})
+              with build_opener(NoRedirect).open(req, timeout=20) as response:
+                  return response.read(5000000)
+          cid, secret = (os.environ[k].strip() for k in ("CLIENT_ID","CLIENT_SECRET"))
+          if not cid or not secret:
+              raise SystemExit("Missing Rakuten repository secret")
+          stage = "Authentication"
+          try:
+              key = base64.b64encode((cid + ":" + secret).encode()).decode()
+              token = json.loads(call("token", key, b"scope=4758073"))["access_token"]
+              if not token:
+                  raise ValueError()
+              print("Authenticated with Rakuten")
+              for market, mid in [("US","38507"),("Canada","43281")]:
+                  stage = market + " coupon feed"
+                  root = ET.fromstring(call("coupon/1.0?mid=" + mid, token))
+                  if root.tag != "couponfeed" or int(root.findtext("TotalMatches")) < 0:
+                      raise ValueError()
+                  print(stage + " verified")
+          except HTTPError as error:
+              raise SystemExit(stage + " HTTP " + str(error.code)) from None
+          except Exception:
+              raise SystemExit(stage + " failed or returned unexpected data") from None
