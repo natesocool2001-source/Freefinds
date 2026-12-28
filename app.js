@@ -27,6 +27,39 @@ const resetButton = document.querySelector("#resetFilters");
 const sortSelect = document.querySelector("#sortOffers");
 let active = "All";
 
+function checksFor(offer) {
+  if (offer.cat === "Rewards" || offer.cat === "Freebies") {
+    return [
+      "Which activities and receipt types qualify?",
+      "Are there purchase, account, age or location requirements?",
+      "What is the minimum needed to redeem, and do points expire?",
+      "Which payout or gift-card options are currently available?"
+    ];
+  }
+  if (offer.cat === "Cashback") {
+    return [
+      "Does the offer require activation before purchase?",
+      "Which stores, products and transaction types are excluded?",
+      "When is the reward confirmed, and what can cause it to be declined?",
+      "What are the payout minimums and withdrawal options?"
+    ];
+  }
+  if (offer.cat === "Coupons") {
+    return [
+      "Which products, stores and dates are eligible?",
+      "Can the coupon be combined with other discounts?",
+      "Does it require a minimum spend or new-customer account?",
+      "Compare the final checkout price, including shipping and fees."
+    ];
+  }
+  return [
+    "Check the current product price and exact model or item details.",
+    "Review delivery, installation, return and warranty terms.",
+    "Compare the final price with other retailers before buying.",
+    "Check whether the link is an affiliate link; you can also visit the brand directly."
+  ];
+}
+
 function render() {
   const q = searchBox ? searchBox.value.trim().toLowerCase() : "";
   const list = offers.filter(offer =>
@@ -46,7 +79,11 @@ function render() {
         <h3>${offer.title}</h3>
         <p>${offer.desc}</p>
         <div class="meta">${offer.meta}</div>
-        <a class="go" href="${offer.url}" target="_blank" rel="${rel}">View offer <span aria-hidden="true">→</span></a>
+        <details class="offer-checks">
+          <summary>What should I check?</summary>
+          <ul>${checksFor(offer).map(item => `<li>${item}</li>`).join("")}</ul>
+        </details>
+        <a class="go" href="${offer.url}" target="_blank" rel="${rel}">Visit official provider <span aria-hidden="true">→</span></a>
       </article>
     `;
   }).join("");
