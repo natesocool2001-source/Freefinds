@@ -1,10 +1,20 @@
-const CACHE = "freefinds-v11";
+const CACHE = "freefinds-v12";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./earn-rewards-without-spending.html",
   "./faq.html",
+  "./rewards-apps.html",
+  "./cash-back-apps.html",
+  "./coupon-savings.html",
+  "./about.html",
+  "./privacy.html",
+  "./contact.html",
+  "./offer-safety.html",
+  "./partners.html",
+  "./choose-rewards-app.html",
+  "./disclosure.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
@@ -35,7 +45,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   event.respondWith(
-    caches.match(event.request).then(response => {
+    caches.match(event.request, { ignoreSearch: true }).then(response => {
       return response || fetch(event.request);
     })
   );
