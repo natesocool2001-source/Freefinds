@@ -38,6 +38,7 @@ function render() {
     return `
       <article class="card">
         <span class="badge">${offer.cat}</span>
+        ${offer.affiliate ? '<span class="badge">Affiliate link</span>' : ''}
         <h3>${offer.title}</h3>
         <p>${offer.desc}</p>
         <div class="meta">${offer.meta}</div>
