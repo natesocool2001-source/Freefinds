@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
   <meta name="description" content="Compare Canadian shoe offers in CAD. Check the cost of shipping and provincial taxes before choosing pickup or delivery.">
-  <meta property="og:title" content="Famous Footwear Canada deals | FreeFinds">
+  <meta property="og:title" content="Two-pair discount calculator · Famous Footwear Canada deals | FreeFinds">
   <meta property="og:description" content="Compare Canadian shoe offers in CAD. Check the cost of shipping and provincial taxes before choosing pickup or delivery.">
   <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/shoe-deals-canada.html">
   <link rel="stylesheet" href="styles.css?v=19">
@@ -20,7 +20,12 @@
 .price input{font:inherit;color:white;width:42%;padding:9px;background:var(--page);border:1px solid #617892;border-radius:8px}
 output{color:var(--mint);font-size:22px;font-weight:700;display:block;margin-top:16px}
 .guide-page .affiliate-note{font-size:14px;color:#c7d8e9}.guide-page .card h3{margin-top:0}.guide-page .card .shop{margin-top:auto}
-</style></head>
+</style><meta property="og:image" content="https://natesocool2001-source.github.io/Freefinds/shoe-savings.png">
+<meta property="og:image:alt" content="Two pairs priced at $80 and $50. Which discount wins?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://natesocool2001-source.github.io/Freefinds/shoe-deals-canada.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
 <body>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="./" aria-label="FreeFinds home"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
@@ -29,6 +34,20 @@ output{color:var(--mint);font-size:22px;font-weight:700;display:block;margin-top
   <main class="container guide-page">
     <a class="guide-back" href="./#guides">← All savings guides</a>
     <span class="section-kicker">FREEFINDS SHOPPING GUIDE</span><h1>Famous Footwear Canada deals</h1><p class="guide-lead">Compare Canadian shoe offers in CAD. Check the cost of shipping and provincial taxes before choosing pickup or delivery.</p><a class="guide-back" href="shoe-deals-us.html">Shopping in the United States? Switch stores →</a>
+<form class="price" id="compare-shoes" style="scroll-margin-top:90px">
+<h2 style="margin-top:0">Which shoe discount wins?</h2>
+<p>Try these sample prices in CAD or enter your own. Compare two separate offers. Check that both pairs qualify.</p>
+<label>First pair ($)<input type="number" inputmode="decimal" min="0" max="999999" step="0.01" required value="80"></label>
+<label>Second pair ($)<input type="number" inputmode="decimal" min="0" max="999999" step="0.01" required value="50"></label>
+<label>Cheaper pair only (% off)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" required value="50"></label>
+<label>Both pairs (% off)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" required value="20"></label>
+
+<output style="white-space:pre-line;font-size:1.05rem;line-height:1.7;margin-bottom:16px"></output>
+<button type="button" class="shop" id="share-guide">Share calculator</button>
+<button class="reset-button" type="reset">Reset example</button>
+<span role="status" id="share-status" style="overflow-wrap:anywhere"></span>
+</form>
+<script src="shoe-math.js" defer></script>
 <p class="affiliate-note">FreeFinds may earn a commission on qualifying purchases through these links at no extra cost to you.</p><div data-market="Canada" class="cards" id="picks"></div>
 <p><a href="./?category=Canada#offers">Browse all Canada shoe offers and save favourites →</a></p>
 <h2>Is pickup worth the trip?</h2>

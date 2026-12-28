@@ -1,10 +1,14 @@
-const CACHE = "freefinds-v20";
+const CACHE = "freefinds-v21";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./deal-calculator.html",
   "./calculator.js",
+  "./shoe-math.js",
+  "./shoe-picks.js",
+  "./shoe-deals-us.html",
+  "./shoe-deals-canada.html",
   "./earn-rewards-without-spending.html",
   "./faq.html",
   "./rewards-apps.html",
