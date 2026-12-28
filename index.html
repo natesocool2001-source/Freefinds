@@ -34,9 +34,10 @@
   <meta property="og:url" content="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=16">
   <title>FreeFinds — Rewards, Cash Back, Coupons & Savings</title>
   <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8516040-318b-4141-b371-177ad82ed9771.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
   <header class="site-header">
@@ -50,9 +51,10 @@
     <section class="hero">
       <div class="container hero-content">
         <span class="eyebrow"><span class="eyebrow-dot"></span> A simpler way to find savings</span>
-        <h1>Good finds.<br><span>More ways to save.</span></h1>
-        <p class="hero-copy">Explore rewards apps, cash-back opportunities, coupons and more — all gathered in one easy place.</p>
-        <a class="primary-cta" href="#offers">Browse all offers <span aria-hidden="true">→</span></a>
+        <h1>Compare offers.<br><span>Keep more of your cash.</span></h1>
+        <p class="hero-copy">Find receipt rewards, coupons and cash back. Save your favorites or compare two deals before you shop.</p>
+        <a class="primary-cta" href="#offers">Browse offers <span aria-hidden="true">→</span></a>
+        <a class="calc-link" href="deal-calculator.html">Compare two deals →</a>
         <div class="hero-points">
           <span><span class="check">✓</span> Easy to browse</span>
           <span><span class="check">✓</span> No-cost directory</span>
@@ -62,11 +64,7 @@
       <div class="hero-glow" aria-hidden="true"></div>
     </section>
 
-    <section class="container intro-strip" aria-label="About FreeFinds">
-      <div><span class="intro-number">01</span><strong>Discover</strong><small>Explore different ways to save.</small></div>
-      <div><span class="intro-number">02</span><strong>Compare</strong><small>Check the details before joining.</small></div>
-      <div><span class="intro-number">03</span><strong>Choose</strong><small>Visit the provider that fits you.</small></div>
-    </section>
+
 
     <section class="container offers-section" id="offers">
       <div class="section-heading">
@@ -75,7 +73,7 @@
           <h2>Find your next good deal</h2>
           <p>Browse by category or search for something specific.</p>
         </div>
-        <span class="directory-pill">Offer directory</span>
+        
       </div>
 
       <p class="affiliate-note"><strong>Affiliate notice:</strong> Some links in this directory may earn FreeFinds a commission if you make a qualifying purchase or complete an eligible action. This does not increase your price. Not every listing is an affiliate link.</p>
@@ -83,12 +81,13 @@
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <label class="visually-hidden" for="search">Search offers</label>
-        <input id="search" type="search" placeholder="Search rewards, coupons, cash back..." autocomplete="off">
+        <input id="search" type="search" placeholder="Search by name or activity" autocomplete="off">
         <kbd>Search</kbd>
       </div>
 
       <nav class="categories" aria-label="Filter offers by category">
         <button class="cat active" data-cat="All" aria-pressed="true">All offers</button>
+        <button class="cat" data-cat="Saved" aria-pressed="false">★ Saved (<span id="savedCount">0</span>)</button>
         <button class="cat" data-cat="Rewards" aria-pressed="false">Rewards</button>
         <button class="cat" data-cat="Cashback" aria-pressed="false">Cash back</button>
         <button class="cat" data-cat="Coupons" aria-pressed="false">Coupons</button>
@@ -96,7 +95,9 @@
         <button class="cat" data-cat="Appliances" aria-pressed="false">Appliances</button>
       </nav>
 
-      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+      <p id="saveNote" role="status"></p>
+      <noscript>Turn on JavaScript to filter and save offers, or <a href="#guides">read the guides</a>.</noscript>
+      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Directory order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
       <section id="cards" class="cards" aria-label="Available offers"></section>
       <div id="empty" class="empty hidden">
         <div class="empty-icon">⌕</div>
@@ -111,6 +112,7 @@
       <h2>Learn before you sign up</h2>
       <p class="guide-intro">Quick guides to help you understand the different kinds of savings programs.</p>
       <div class="tip-grid guide-grid">
+        <a class="guide-link" href="deal-calculator.html"><span class="tip-icon">±</span><h3>Deal calculator</h3><p>Compare prices after coupons, shipping and possible cash back.</p><span>Compare deals →</span></a>
         <a class="guide-link" href="rewards-apps.html"><span class="tip-icon">★</span><h3>Rewards apps</h3><p>Understand points, receipt rewards and redemption rules.</p><span>Read the guide →</span></a>
         <a class="guide-link" href="cash-back-apps.html"><span class="tip-icon">$</span><h3>Cash-back apps</h3><p>Learn how cash back works and what qualifying purchases mean.</p><span>Read the guide →</span></a>
         <a class="guide-link" href="coupon-savings.html"><span class="tip-icon">%</span><h3>Coupons & savings</h3><p>Compare coupon codes, exclusions and ways to avoid overspending.</p><span>Read the guide →</span></a>
@@ -155,11 +157,11 @@
         <p>Some links on FreeFinds may be affiliate links. If you sign up or make a qualifying purchase through those links, we may earn a commission at no extra cost to you. We identify affiliate offers where applicable; not every listing is an affiliate offer.</p>
         <p>FreeFinds is an independent directory and is not responsible for third-party offers. Offers, availability, eligibility, rewards and terms can change. Always review the provider's official website before participating.</p>
       </div>
-      <p class="copyright"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="faq.html">FAQ</a> · <a href="partners.html">Partnerships</a> · <a href="disclosure.html">Affiliate disclosure</a> · © 2026 FreeFinds. All rights reserved.</p>
+      <p class="copyright"><a href="deal-calculator.html">Deal calculator</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="faq.html">FAQ</a> · <a href="partners.html">Partnerships</a> · <a href="disclosure.html">Affiliate disclosure</a> · © 2026 FreeFinds. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=16"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

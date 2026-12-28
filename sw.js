@@ -1,8 +1,10 @@
-const CACHE = "freefinds-v15";
+const CACHE = "freefinds-v16";
 
 const ASSETS = [
   "./",
   "./index.html",
+  "./deal-calculator.html",
+  "./calculator.js",
   "./earn-rewards-without-spending.html",
   "./faq.html",
   "./rewards-apps.html",
@@ -24,7 +26,7 @@ const ASSETS = [
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(new URL(path, self.location.href), {cache: "reload"}))))
   );
 });
 
@@ -35,7 +37,7 @@ self.addEventListener("activate", event => {
       caches.keys().then(keys =>
         Promise.all(
           keys
-            .filter(key => key !== CACHE)
+            .filter(key => /^freefinds-v[0-9]+$/.test(key) && key !== CACHE)
             .map(key => caches.delete(key))
         )
       )
@@ -43,10 +45,16 @@ self.addEventListener("activate", event => {
   );
 });
 
+const localFiles = new Set(ASSETS.map(path => new URL(path, self.location.href).href));
 self.addEventListener("fetch", event => {
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(response => {
-      return response || fetch(event.request);
-    })
-  );
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  url.search = "";
+  if (!localFiles.has(url.href)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(url.href);
+    return cached || fetch(request);
+  })());
 });

@@ -202,3 +202,37 @@ button, input { font: inherit; }
 .faq-list summary { color: var(--text); cursor: pointer; font-weight: 750; }
 .faq-list details p { margin-bottom: 0; }
 .faq-list summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 3px; }
+
+.calc-link { display:inline-block; margin:12px 18px; color:var(--blue); font-weight:700; }
+.hero { padding:48px 0; }
+.offers-section { padding-top:32px; }
+.card-top { width:100%; display:flex; align-items:center; justify-content:space-between; }
+.save { background:transparent; color:var(--text); border:1px solid #506680; border-radius:12px; font-size:14px; cursor:pointer; padding:0 12px; }
+.save[aria-pressed=true] { color:var(--mint); border-color:currentColor; }
+.cat, .save, .reset-button, #sortOffers { min-height:44px; }
+#saveNote { color:var(--mint); font-size:14px; }
+#search { font-size:16px; }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.pair fieldset { min-width:0; padding:18px; margin:0; border:1px solid #425670; background:var(--panel); border-radius:16px; }
+.pair legend { font-size:20px; font-weight:bold; color:var(--mint); }
+.pair label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; margin-bottom:10px; }
+.pair input { width:44%; min-width:0; border-radius:8px; background:var(--page); color:white; border:1px solid #53677e; padding:10px; font-size:16px; }
+.subtotal, #answer { white-space:pre-line; font-variant-numeric:tabular-nums; line-height:1.8; }
+.subtotal { color:var(--blue); }
+@media(max-width:760px) {
+  .pair { grid-template-columns:1fr; }
+  .hero { padding:28px 0; }
+  .hero h1 { font-size:clamp(32px,9vw,42px); }
+  .hero-points, .search-box kbd { display:none; }
+  .calc-link { margin:12px 6px; font-size:14px; }
+  .header-inner { flex-wrap:wrap; gap:5px; }
+  .header-link { font-size:13px; }
+  .categories { gap:6px; }
+  .cat { padding:7px 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
+}
+body { overflow-wrap:anywhere; }

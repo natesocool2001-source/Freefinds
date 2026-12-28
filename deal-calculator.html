@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Compare two deals in dollars, including coupons, fees and potential cash back. See what you pay today and how much a reward could change the result.">
+  <meta property="og:title" content="Coupon and Cash Back Calculator | FreeFinds">
+  <meta property="og:description" content="Compare two deals in dollars, including coupons, fees and potential cash back. See what you pay today and how much a reward could change the result.">
+  <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/deal-calculator.html">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <title>Coupon and Cash Back Calculator | FreeFinds</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="./" aria-label="FreeFinds home"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+    <a class="header-link" href="./#offers">Browse offers <span aria-hidden="true">→</span></a>
+  </div></header>
+  <main class="container guide-page">
+    <a class="guide-back" href="./#guides">← All savings guides</a>
+    <span class="section-kicker">FREEFINDS TOOLS</span>
+    <h1>Which deal costs less?</h1>
+    <p class="guide-lead">Enter both prices in US dollars. Leave optional fields blank if they don’t apply. Use the coupon’s dollar value, even for a percentage discount.</p>
+    <form id="compare" autocomplete="off">
+      <div class="pair"><fieldset><legend>Deal A</legend><label>Price ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="50" required></label>
+<label>Coupon ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="5" ></label>
+<label>Tax, shipping and fees ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="4" ></label>
+<label>Cash back (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="10" ></label>
+<div class="subtotal"></div></fieldset>
+<fieldset><legend>Deal B</legend><label>Price ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="47" required></label>
+<label>Coupon ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0" ></label>
+<label>Tax, shipping and fees ($)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0" ></label>
+<label>Cash back (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0" ></label>
+<div class="subtotal"></div></fieldset>
+</div>
+      <div class="guide-callout" id="answer" role="status">Enter two prices or try the example.</div>
+      <button class="reset-button" type="button" id="example">Try an example</button>
+      <button class="reset-button" type="reset">Clear</button>
+    </form>
+    <noscript>Enable JavaScript to calculate totals automatically.</noscript>
+    <article class="guide-content">
+      <h2>When the cheaper deal changes</h2>
+      <p>Deal A costs $50. A $5 coupon brings it down to $45, then $4 in fees brings checkout to $49. Deal B costs $47 with no fees. If you only have $48 today, B is the one that fits.</p>
+      <p>If A pays 10% cash back on the $45 subtotal, you could get $4.50 later. That brings A to $44.50, or $2.50 less than B. If the coupon cancels the reward, B still wins by $2.</p>
+      <h2>What the estimate assumes</h2>
+      <p>The calculator applies cash back to the full price after the coupon, excluding tax and fees. Check whether your coupon and payment method qualify. Try a rate of zero if the reward is uncertain. For different pack sizes, compare equal quantities first.</p>
+      <div class="guide-offer-links"><a href="cash-back-apps.html">How cash back works →</a><a href="coupon-savings.html">Check coupon terms →</a><a href="./?category=Cashback#offers">Browse cash back →</a></div>
+    </article>
+    <script src="calculator.js"></script>
+  </main>
+  <footer class="footer"><div class="container footer-inner">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">F</span><span>Free<span class="brand-accent">Finds</span></span></a>
+    <p class="footer-tagline">Find more ways to save.</p>
+    <div class="footer-disclosure"><strong>Affiliate disclosure</strong><p>Some links on FreeFinds may be affiliate links. If you sign up or make a qualifying purchase through those links, we may earn a commission at no extra cost to you. Not every listing is an affiliate offer. <a href="disclosure.html">Read our full disclosure</a>.</p></div>
+    <p class="copyright"><a href="deal-calculator.html">Deal calculator</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="partners.html">Partnerships</a> · <a href="disclosure.html">Affiliate disclosure</a> · © 2026 FreeFinds. Always review provider terms.</p>
+  </div></footer>
+</body></html>
