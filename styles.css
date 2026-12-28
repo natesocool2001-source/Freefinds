@@ -191,3 +191,9 @@ button, input { font: inherit; }
 .sort-control select { padding: 8px 10px; border: 1px solid #34465e; border-radius: 9px; background: #172338; color: var(--text); font: inherit; font-size: 12px; }
 .sort-control select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 @media (max-width: 420px) { .results { align-items: flex-start; flex-direction: column; } }
+
+.offer-checks { width: 100%; margin-top: 13px; border-top: 1px solid #2d3e55; padding-top: 10px; color: #c4d0df; }
+.offer-checks summary { color: var(--blue); cursor: pointer; font-size: 13px; font-weight: 750; }
+.offer-checks summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 3px; }
+.offer-checks ul { margin: 10px 0 2px; padding-left: 19px; color: #aebdd0; font-size: 12px; line-height: 1.65; }
+.offer-checks li + li { margin-top: 5px; }
