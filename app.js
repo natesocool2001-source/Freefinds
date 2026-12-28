@@ -24,6 +24,7 @@ const empty = document.querySelector("#empty");
 const count = document.querySelector("#count");
 const searchBox = document.querySelector("#search");
 const resetButton = document.querySelector("#resetFilters");
+const sortSelect = document.querySelector("#sortOffers");
 let active = "All";
 
 function render() {
@@ -32,6 +33,9 @@ function render() {
     (active === "All" || offer.cat === active) &&
     (!q || (offer.title + " " + offer.desc + " " + offer.cat + " " + offer.meta).toLowerCase().includes(q))
   );
+
+  if (sortSelect && sortSelect.value === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+  if (sortSelect && sortSelect.value === "za") list.sort((a, b) => b.title.localeCompare(a.title));
 
   cards.innerHTML = list.map(offer => {
     const rel = offer.affiliate ? "noopener noreferrer sponsored" : "noopener noreferrer";
@@ -66,6 +70,7 @@ document.querySelectorAll(".cat").forEach(button => {
 });
 
 if (searchBox) searchBox.addEventListener("input", render);
+if (sortSelect) sortSelect.addEventListener("change", render);
 if (resetButton) {
   resetButton.addEventListener("click", () => {
     active = "All";
