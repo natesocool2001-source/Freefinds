@@ -253,3 +253,9 @@ body { overflow-wrap:anywhere; }
 #spotlight {padding:18px}
 .hero-content:has(#spotlight:not([hidden])) .hero-points {display:none}
 }
+
+.results { flex-wrap: wrap; }
+#copyResults { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 700; color: var(--mint); cursor: pointer; }
+#copyResults:hover { border-color: var(--mint); }
+#copyResults[hidden], #copyMessage:empty { display: none; }
+#copyMessage { color: var(--mint); font-size: 14px; }

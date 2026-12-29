@@ -34,7 +34,7 @@
   <meta property="og:url" content="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=24">
   <title>FreeFinds — Rewards, Cash Back, Coupons & Savings</title>
   <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8516040-318b-4141-b371-177ad82ed9771.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -101,7 +101,8 @@
 
       <p id="saveNote" role="status"></p>
       <noscript>Turn on JavaScript to filter and save offers, or <a href="#guides">read the guides</a>.</noscript>
-      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Featured first</option><option value="ending">Ending soon</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+      <div class="results"><strong id="count" aria-live="polite">18 offers</strong><button type="button" id="copyResults" class="reset-button" hidden>Copy results link</button><label class="sort-control" for="sortOffers">Sort: <select id="sortOffers"><option value="recommended">Featured first</option><option value="ending">Ending soon</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+      <p id="copyMessage" role="status"></p>
       <section id="cards" class="cards" aria-label="Available offers"></section>
       <div id="empty" class="empty hidden">
         <div class="empty-icon">⌕</div>
@@ -165,7 +166,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=24"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

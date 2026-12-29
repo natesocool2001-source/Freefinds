@@ -38,7 +38,29 @@ try {
 } catch {
   note.textContent = "Saved offers may only last while this page is open.";
 }
-const category = new URLSearchParams(location.search).get("category");
+const params = new URLSearchParams(location.search);
+const category = params.get("category");
+const copyResults = document.querySelector("#copyResults");
+const message = document.querySelector("#copyMessage");
+searchBox.value = params.get("q") || "";
+if ([...sortSelect.options].some(option => option.value === params.get("sort"))) {
+  sortSelect.value = params.get("sort");
+}
+
+async function shareResults() {
+  const link = new URL("./", location.href);
+  if (active !== "All") link.searchParams.set("category", active);
+  if (searchBox.value.trim()) link.searchParams.set("q", searchBox.value.trim());
+  if (sortSelect.value !== "recommended") link.searchParams.set("sort", sortSelect.value);
+  link.hash = "offers";
+  try {
+    await navigator.clipboard.writeText(link.href);
+    message.textContent = "Link copied. Offers may change as deals expire.";
+  } catch {
+    window.prompt("Copy this results link", link.href);
+  }
+}
+copyResults.addEventListener("click", shareResults);
 let active = filters.some(b => b.dataset.cat === category) ? category : "All";
 
 function updateSavedCount() {
@@ -135,6 +157,7 @@ function render() {
     terms.every(term => offer.market && term === "us" ? offer.market === "US" : normalize([offer.title, offer.desc, labels[offer.cat] || offer.cat, offer.meta].join(" ")).includes(term))
   );
 
+  copyResults.hidden = active === "Saved" || !list.length;
   if (sortSelect.value === "recommended") {
     const picks = [featured(market)[0], featured(market === "US" ? "Canada" : "US")[0], offers.find(o => o.cat === "Appliances")].filter(Boolean);
     const rank = o => picks.includes(o) ? picks.indexOf(o) : 3;
@@ -198,6 +221,7 @@ cards.addEventListener("click", event => {
 });
 
 function choose(category) {
+  clearSharedFilters();
   active = category;
   if (markets.includes(active)) { market = active; paintSpotlight(); }
   const url = new URL(location.href);
@@ -207,6 +231,16 @@ function choose(category) {
   render();
 }
 filters.forEach(button => button.addEventListener("click", () => choose(button.dataset.cat)));
+function clearSharedFilters() {
+  message.textContent = "";
+  const url = new URL(location.href);
+  if (!url.searchParams.has("q") && !url.searchParams.has("sort")) return;
+  url.searchParams.delete("q");
+  url.searchParams.delete("sort");
+  history.replaceState(null, "", url);
+}
+searchBox.addEventListener("input", clearSharedFilters);
+sortSelect.addEventListener("change", clearSharedFilters);
 searchBox.addEventListener("input", render);
 sortSelect.addEventListener("change", render);
 resetButton.addEventListener("click", () => {
