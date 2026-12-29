@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Compare US shoe offers in USD. Check which sizes qualify and whether a coupon beats the sale price after shipping.">
-  <meta property="og:title" content="Two-pair discount calculator · Famous Footwear US deals | FreeFinds">
-  <meta property="og:description" content="Compare US shoe offers in USD. Check which sizes qualify and whether a coupon beats the sale price after shipping.">
+  <meta name="description" content="Is 50% off the second pair better than 20% off both? Enter two shoe prices in USD to compare totals before tax and shipping, then browse Famous Footwear US deals.">
+  <meta property="og:title" content="BOGO Discount Calculator &amp; Famous Footwear US Deals">
+  <meta property="og:description" content="Is 50% off the second pair better than 20% off both? Enter two shoe prices in USD to compare totals before tax and shipping, then browse Famous Footwear US deals.">
   <link rel="canonical" href="https://natesocool2001-source.github.io/Freefinds/shoe-deals-us.html">
   <link rel="stylesheet" href="styles.css?v=19">
-  <title>Famous Footwear US deals | FreeFinds</title>
+  <title>BOGO Discount Calculator &amp; Famous Footwear US Deals</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 .guide-page{max-width:970px;padding-top:32px}.guide-back{display:block;margin-bottom:16px}
@@ -35,7 +35,7 @@ output{color:var(--mint);font-size:22px;font-weight:700;display:block;margin-top
     <a class="guide-back" href="./#guides">← All savings guides</a>
     <span class="section-kicker">FREEFINDS SHOPPING GUIDE</span><h1>Famous Footwear US deals</h1><p class="guide-lead">Compare US shoe offers in USD. Check which sizes qualify and whether a coupon beats the sale price after shipping.</p><a class="guide-back" href="shoe-deals-canada.html">Shopping in Canada? Switch stores →</a>
 <form class="price" id="compare-shoes" style="scroll-margin-top:90px">
-<h2 style="margin-top:0">Which shoe discount wins?</h2>
+<h2 style="margin-top:0">BOGO calculator for two pairs of shoes</h2>
 <p>Try these sample prices in USD or enter your own. Compare two separate offers. Check that both pairs qualify.</p>
 <label>First pair ($)<input type="number" inputmode="decimal" min="0" max="999999" step="0.01" required value="80"></label>
 <label>Second pair ($)<input type="number" inputmode="decimal" min="0" max="999999" step="0.01" required value="50"></label>
@@ -43,10 +43,15 @@ output{color:var(--mint);font-size:22px;font-weight:700;display:block;margin-top
 <label>Both pairs (% off)<input type="number" inputmode="decimal" min="0" max="100" step="0.01" required value="20"></label>
 
 <output style="white-space:pre-line;font-size:1.05rem;line-height:1.7;margin-bottom:16px"></output>
+<p>Share comparison includes both prices and discounts in the link. Share calculator sends the sample instead.</p>
+<button type="button" class="shop" id="share-comparison">Share comparison</button>
 <button type="button" class="shop" id="share-guide">Share calculator</button>
 <button class="reset-button" type="reset">Reset example</button>
 <span role="status" id="share-status" style="overflow-wrap:anywhere"></span>
 </form>
+<h2>When does BOGO 50% off beat 20% off both pairs?</h2>
+<p>Look at the more expensive pair and take two thirds of its price. If the cheaper pair costs more than that amount, half off the cheaper pair saves more. Below that amount, 20% off both wins. This assumes both pairs qualify and the offers cannot be combined.</p>
+<p>For example, if the more expensive pair is $90, the break-even price is $60. At $60, either offer saves $30. At $70, half off saves $35 and 20% off both saves $32.</p>
 <script src="shoe-math.js" defer></script>
 <p class="affiliate-note">FreeFinds may earn a commission on qualifying purchases through these links at no extra cost to you.</p><div data-market="US" class="cards" id="picks"></div>
 <p><a href="./?category=US#offers">Browse all US shoe offers and save favourites →</a></p>
